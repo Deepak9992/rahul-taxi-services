@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rahul Taxi Services — Your trusted cab and taxi service in Manali, Himachal Pradesh. Book local rides, outstation trips, airport transfers, and hill station tours." />
+  <title>Rahul Taxi Services | Trusted Cab Service in Manali</title>
+
+  <!-- Google Fonts: Montserrat (headings) + Open Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES (Design Tokens)
+       ============================================= */
+    :root {
+      /* Colors */
+      --color-primary: #1a3a5c;
+      --color-accent: #f5a623;
+      --color-green: #2d6a4f;
+      --color-dark: #1a1a2e;
+      --color-white: #ffffff;
+      --color-light: #f8f9fa;
+      --color-gray: #6c757d;
+
+      /* Typography */
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Open Sans', sans-serif;
+
+      /* Spacing */
+      --section-padding: 80px 0;
+      --container-max: 1320px;
+    }
+
+    /* =============================================
+       CSS RESET
+       ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* =============================================
+       BASE STYLES
+       ============================================= */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-dark);
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       LAYOUT
+       ============================================= */
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =============================================
+       SECTION TITLE
+       ============================================= */
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background-color: var(--color-accent);
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    /* =============================================
+       BUTTONS
+       ============================================= */
+    .btn {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 28px;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--color-dark);
+      border-color: var(--color-accent);
+    }
+
+    .btn-primary:hover {
+      background-color: #d4891a;
+      border-color: #d4891a;
+      transform: scale(1.04);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--color-white);
+      border-color: var(--color-white);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--color-white);
+      color: var(--color-dark);
+      transform: scale(1.04);
+    }
+
+    /* =============================================
+       ANIMATION KEYFRAMES
+       ============================================= */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* =============================================
+       SCROLL REVEAL
+       ============================================= */
+    .reveal {
+      opacity: 0;
+    }
+
+    .reveal.visible {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    /* =============================================
+       NAVBAR
+       ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #navbar.scrolled {
+      background: var(--color-primary);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--color-white);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--color-white);
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-white);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    @media (max-width: 767px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--color-primary);
+        flex-direction: column;
+        padding: 16px 20px;
+        gap: 16px;
+      }
+      #navbar.open .nav-links { display: flex; }
+    }
+
+    #navbar.open .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #navbar.open .hamburger span:nth-child(2) { opacity: 0; }
+    #navbar.open .hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* =============================================
+       HERO SECTION
+       ============================================= */
+    #home {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.55) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: var(--color-white);
+      padding: 0 20px;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--color-accent);
+      color: var(--color-dark);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      animation: fadeInDown 0.8s ease forwards;
+    }
+
+    .hero-content h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.9s ease 0.2s both;
+    }
+
+    .hero-content h1 span { color: var(--color-accent); }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      margin-bottom: 36px;
+      opacity: 0.9;
+      animation: fadeInUp 0.9s ease 0.4s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.9s ease 0.6s both;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      color: var(--color-white);
+      font-size: 1.5rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* =============================================
+       BOOKING FORM
+       ============================================= */
+    #booking {
+      background: var(--color-light);
+      padding: 60px 0;
+    }
+
+    .booking-card {
+      background: var(--color-white);
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .booking-card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--color-primary);
+    }
+
+    .booking-card p { color: var(--color-gray); margin-bottom: 28px; }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-group label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--color-primary);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 12px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--color-primary);
+    }
+
+    .form-group input.error, .form-group select.error, .form-group textarea.error {
+      border-color: #e53935;
+    }
+
+    .error-msg {
+      color: #e53935;
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    .success-msg {
+      text-align: center;
+      padding: 32px;
+      color: var(--color-green);
+    }
+
+    .success-msg i { font-size: 3rem; margin-bottom: 12px; display: block; }
+    .success-msg h3 { font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 8px; }
+
+    /* =============================================
+       SERVICES SECTION
+       ============================================= */
+    #services {
+      padding: var(--section-padding);
+      background: var(--color-white);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--color-light);
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-bottom: 4px solid transparent;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .service-card .icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--color-primary), #2a5f8f);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .service-card .icon i { font-size: 1.8rem; color: var(--color-accent); }
+
+    .service-card h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: var(--color-primary);
+    }
+
+    .service-card p { color: var(--color-gray); font-size: 0.9rem; line-height: 1.7; }
+
+    /* =============================================
+       FLEET SECTION
+       ============================================= */
+    #fleet {
+      padding: var(--section-padding);
+      background: var(--color-light);
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .fleet-card {
+      background: var(--color-white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .fleet-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+    }
+
+    .fleet-img-wrap {
+      overflow: hidden;
+      height: 200px;
+    }
+
+    .fleet-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .fleet-card:hover .fleet-img-wrap img { transform: scale(1.07); }
+
+    .fleet-body { padding: 24px; }
+
+    .fleet-body h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .capacity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-accent);
+      color: var(--color-dark);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .fleet-features {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .fleet-features li {
+      font-size: 0.88rem;
+      color: var(--color-gray);
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fleet-features li::before {
+      content: '✓';
+      color: var(--color-green);
+      font-weight: 700;
+    }
+
+    /* =============================================
+       ABOUT SECTION
+       ============================================= */
+    #about {
+      padding: var(--section-padding);
+      background: linear-gradient(135deg, var(--color-primary) 0%, #0d2137 100%);
+      color: var(--color-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: rgba(245,166,35,0.06);
+      border-radius: 50%;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 767px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    .about-text h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .about-text h2 span { color: var(--color-accent); }
+
+    .about-text p {
+      opacity: 0.85;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 28px 16px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: var(--color-accent);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* =============================================
+       TESTIMONIALS SECTION
+       ============================================= */
+    #testimonials {
+      padding: var(--section-padding);
+      background: var(--color-white);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: var(--color-light);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      font-size: 5rem;
+      color: var(--color-accent);
+      opacity: 0.2;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .stars { color: var(--color-accent); margin-bottom: 14px; font-size: 1rem; }
+
+    .testimonial-text {
+      color: var(--color-gray);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--color-primary);
+    }
+
+    .author-location { font-size: 0.8rem; color: var(--color-gray); }
+
+    /* =============================================
+       CONTACT SECTION
+       ============================================= */
+    #contact {
+      padding: var(--section-padding);
+      background: var(--color-light);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 767px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--color-primary);
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item .ci-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--color-primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item .ci-text strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--color-primary);
+      margin-bottom: 2px;
+    }
+
+    .contact-item .ci-text span, .contact-item .ci-text a {
+      font-size: 0.9rem;
+      color: var(--color-gray);
+      text-decoration: none;
+    }
+
+    .contact-item .ci-text a:hover { color: var(--color-primary); }
+
+    .contact-form-card {
+      background: var(--color-white);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    .contact-form-card h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--color-primary);
+      margin-bottom: 24px;
+    }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    footer {
+      background: var(--color-dark);
+      color: rgba(255,255,255,0.75);
+      padding: 60px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 767px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    .footer-brand .brand-name {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--color-white);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p { font-size: 0.9rem; line-height: 1.7; }
+
+    .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-white);
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .footer-social a:hover { background: var(--color-accent); color: var(--color-dark); }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--color-white);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li { margin-bottom: 10px; }
+
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col ul li a:hover { color: var(--color-accent); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* =============================================
+       SECTION WRAPPER UTILITY
+       ============================================= */
+    .section-header { text-align: center; margin-bottom: 48px; }
+
+    /* =============================================
+       RESPONSIVE UTILITIES
+       ============================================= */
+    @media (max-width: 480px) {
+      .booking-card { padding: 24px 16px; }
+      .contact-form-card { padding: 24px 16px; }
+      .hero-cta { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="nav-logo">🚕 Rahul Taxi Services</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home">
+    <div class="hero-content">
+      <span class="hero-badge">📍 Based in Manali, Himachal Pradesh</span>
+      <h1>Rahul <span>Taxi</span> Services</h1>
+      <p class="hero-tagline">Your Trusted Ride in the Himalayas — Safe, Comfortable &amp; Affordable</p>
+      <div class="hero-cta">
+        <a href="#booking" class="btn btn-primary">🚕 Book a Ride</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+    <a href="#booking" class="hero-scroll" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section id="booking">
+    <div class="container">
+      <div class="booking-card reveal">
+        <h2>Book Your Ride</h2>
+        <p>Fill in your trip details and we'll get back to you within minutes.</p>
+        <form id="bookingForm" novalidate>
+          <div class="booking-grid">
+            <div class="form-group">
+              <label for="pickup">Pickup Location</label>
+              <input type="text" id="pickup" name="pickup" placeholder="e.g. Manali Bus Stand" />
+            </div>
+            <div class="form-group">
+              <label for="drop">Drop Location</label>
+              <input type="text" id="drop" name="drop" placeholder="e.g. Rohtang Pass" />
+            </div>
+            <div class="form-group">
+              <label for="travelDate">Travel Date</label>
+              <input type="date" id="travelDate" name="travelDate" />
+            </div>
+            <div class="form-group">
+              <label for="passengers">Passengers</label>
+              <select id="passengers" name="passengers">
+                <option value="">Select passengers</option>
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+                <option value="4">4 Passengers</option>
+                <option value="5">5 Passengers</option>
+                <option value="6+">6+ Passengers</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem;">Request Booking</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Our Services</h2>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- FLEET SECTION -->
+  <section id="fleet">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Our Fleet</h2>
+      </div>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h2>About <span>Rahul Taxi Services</span></h2>
+          <p>With over 10 years of experience navigating the breathtaking roads of Manali and the Himalayas, Rahul Taxi Services has been the go-to choice for tourists and locals alike. We know every mountain pass, every scenic route, and every hidden gem.</p>
+          <p>Our fleet of well-maintained vehicles and professional drivers ensures you travel safely and comfortably — whether it's a quick local trip or a multi-day Himalayan adventure.</p>
+          <a href="#booking" class="btn btn-primary" style="margin-top:8px;">Book Now</a>
+        </div>
+        <div class="stats-grid">
+          <div class="stat reveal" style="animation-delay:0.1s">
+            <span class="stat-number" data-target="10" id="stat0">0</span>
+            <span class="stat-label">Years of Experience</span>
+          </div>
+          <div class="stat reveal" style="animation-delay:0.2s">
+            <span class="stat-number" data-target="5000" id="stat1">0</span>
+            <span class="stat-label">Trips Completed</span>
+          </div>
+          <div class="stat reveal" style="animation-delay:0.3s">
+            <span class="stat-number" data-target="4800" id="stat2">0</span>
+            <span class="stat-label">Happy Customers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What Our Customers Say</h2>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Get In Touch</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Contact Information</h3>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="ci-text">
+              <strong>Phone</strong>
+              <a href="tel:+918278840575">+91 82788 40575</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="ci-text">
+              <strong>Email</strong>
+              <a href="mailto:info@rahultaxiservices.com">info@rahultaxiservices.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="ci-text">
+              <strong>Address</strong>
+              <span>Mall Road, Manali, Himachal Pradesh 175131</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fa-solid fa-map"></i></div>
+            <div class="ci-text">
+              <strong>Find Us</strong>
+              <a href="https://maps.google.com/?q=Manali,Himachal+Pradesh" target="_blank" rel="noopener">View on Google Maps →</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-card reveal" style="animation-delay:0.2s">
+          <h3>Send Us a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-group" style="margin-bottom:16px">
+              <label for="cName">Your Name</label>
+              <input type="text" id="cName" name="cName" placeholder="Your full name" />
+            </div>
+            <div class="form-group" style="margin-bottom:16px">
+              <label for="cPhone">Phone Number</label>
+              <input type="tel" id="cPhone" name="cPhone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="form-group" style="margin-bottom:20px">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" name="cMessage" rows="4" placeholder="Tell us about your trip..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-name">🚕 Rahul Taxi Services</div>
+          <p>Your trusted cab partner in Manali. Serving the Himalayas with safe, comfortable, and affordable rides since 2014.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#fleet">Fleet</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#booking">Local City Rides</a></li>
+            <li><a href="#booking">Outstation Trips</a></li>
+            <li><a href="#booking">Airport Transfers</a></li>
+            <li><a href="#booking">Hill Station Tours</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Rahul Taxi Services. All rights reserved. | Manali, Himachal Pradesh</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =============================================
+    // NAVBAR
+    // =============================================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    const hamburger = document.getElementById('hamburger');
+    hamburger.addEventListener('click', () => {
+      navbar.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navbar.classList.remove('open');
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // =============================================
+    // SERVICES DATA
+    // =============================================
+    const services = [
+      { icon: 'fa-city',     title: 'Local City Rides',    desc: 'Quick and reliable rides within Manali and nearby areas. Perfect for sightseeing, shopping, or daily commutes around the valley.' },
+      { icon: 'fa-road',     title: 'Outstation Trips',    desc: 'Comfortable long-distance travel to Shimla, Chandigarh, Delhi, and beyond. We handle the mountain roads so you can enjoy the views.' },
+      { icon: 'fa-plane',    title: 'Airport Transfers',   desc: 'Timely pickups and drops to Bhuntar Airport and Chandigarh Airport. Never miss a flight with our punctual service.' },
+      { icon: 'fa-mountain', title: 'Hill Station Tours',  desc: 'Guided day trips to Rohtang Pass, Solang Valley, Kasol, Kheerganga, and other stunning Himalayan destinations.' },
+    ];
+
+    const servicesGrid = document.getElementById('servicesGrid');
+    services.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'service-card reveal';
+      card.style.animationDelay = `${i * 0.1}s`;
+      card.innerHTML = `
+        <div class="icon"><i class="fa-solid ${s.icon}"></i></div>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+        <a href="#booking" class="btn btn-primary" style="margin-top:16px;width:100%;text-align:center;">Book Now</a>
+      `;
+      servicesGrid.appendChild(card);
+    });
+
+    // =============================================
+    // FLEET DATA
+    // =============================================
+    const fleet = [
+      {
+        img: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&q=80',
+        name: 'Sedan',
+        capacity: 4,
+        features: ['Air Conditioned', 'Comfortable Seating', 'Music System', 'GPS Navigation']
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80',
+        name: 'SUV / Innova',
+        capacity: 6,
+        features: ['4WD Capability', 'Extra Luggage Space', 'Ideal for Mountains', 'Experienced Driver']
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80',
+        name: 'Tempo Traveller',
+        capacity: 12,
+        features: ['Group Travel', 'Push-back Seats', 'Large Windows', 'Best for Tours']
+      },
+    ];
+
+    const fleetGrid = document.getElementById('fleetGrid');
+    fleet.forEach((v, i) => {
+      const card = document.createElement('div');
+      card.className = 'fleet-card reveal';
+      card.style.animationDelay = `${i * 0.15}s`;
+      card.innerHTML = `
+        <div class="fleet-img-wrap">
+          <img src="${v.img}" alt="${v.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/600x400?text=${encodeURIComponent(v.name)}'" />
+        </div>
+        <div class="fleet-body">
+          <h3>${v.name}</h3>
+          <span class="capacity-badge"><i class="fa-solid fa-users"></i> Up to ${v.capacity} Passengers</span>
+          <ul class="fleet-features">
+            ${v.features.map(f => `<li>${f}</li>`).join('')}
+          </ul>
+          <a href="#booking" class="btn btn-primary" style="width:100%;text-align:center;">Book Now</a>
+        </div>
+      `;
+      fleetGrid.appendChild(card);
+    });
+
+    // =============================================
+    // TESTIMONIALS DATA
+    // =============================================
+    const testimonials = [
+      { name: 'Priya Sharma', location: 'Delhi', rating: 5, text: 'Rahul bhai is an amazing driver! He took us to Rohtang Pass safely despite the snow. Very knowledgeable about the routes and super friendly. Highly recommended!' },
+      { name: 'Amit Verma', location: 'Mumbai', rating: 5, text: 'Booked an SUV for our family trip to Solang Valley. The vehicle was clean, well-maintained, and the driver was punctual. Will definitely book again next year.' },
+      { name: 'Sneha Patel', location: 'Ahmedabad', rating: 4, text: 'Great service for our Manali trip. The tempo traveller was perfect for our group of 10. Comfortable seats and the driver knew all the best photo spots!' },
+    ];
+
+    const testimonialsGrid = document.getElementById('testimonialsGrid');
+    testimonials.forEach((t, i) => {
+      const stars = Array.from({length: 5}, (_, j) =>
+        `<i class="fa-${j < t.rating ? 'solid' : 'regular'} fa-star"></i>`
+      ).join('');
+      const initials = t.name.split(' ').map(n => n[0]).join('');
+      const card = document.createElement('div');
+      card.className = 'testimonial-card reveal';
+      card.style.animationDelay = `${i * 0.15}s`;
+      card.innerHTML = `
+        <div class="stars">${stars}</div>
+        <p class="testimonial-text">${t.text}</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">${initials}</div>
+          <div>
+            <div class="author-name">${t.name}</div>
+            <div class="author-location"><i class="fa-solid fa-location-dot" style="font-size:0.75rem"></i> ${t.location}</div>
+          </div>
+        </div>
+      `;
+      testimonialsGrid.appendChild(card);
+    });
+
+    // =============================================
+    // FORM VALIDATION
+    // =============================================
+    function validateForm(form, fields) {
+      let valid = true;
+      form.querySelectorAll('.error-msg').forEach(el => el.remove());
+      form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!el.value.trim()) {
+          el.classList.add('error');
+          const msg = document.createElement('span');
+          msg.className = 'error-msg';
+          msg.textContent = 'This field is required.';
+          el.parentNode.appendChild(msg);
+          valid = false;
+        }
+      });
+      return valid;
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (validateForm(this, ['pickup', 'drop', 'travelDate', 'passengers'])) {
+        const pickup = document.getElementById('pickup').value.trim();
+        const drop = document.getElementById('drop').value.trim();
+        const date = document.getElementById('travelDate').value;
+        const passengers = document.getElementById('passengers').value;
+        const msg = `🚕 *New Booking Request - Rahul Taxi Services*\n\n📍 Pickup: ${pickup}\n🏁 Drop: ${drop}\n📅 Date: ${date}\n👥 Passengers: ${passengers}\n\nPlease confirm the booking.`;
+        const waUrl = `https://wa.me/918278840575?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, '_blank');
+        this.innerHTML = `<div class="success-msg"><i class="fa-solid fa-circle-check"></i><h3>Booking Request Sent!</h3><p>Your request has been sent via WhatsApp. We'll confirm your ride shortly.</p></div>`;
+      }
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (validateForm(this, ['cName', 'cPhone', 'cMessage'])) {
+        const name = document.getElementById('cName').value.trim();
+        const phone = document.getElementById('cPhone').value.trim();
+        const message = document.getElementById('cMessage').value.trim();
+        const msg = `📩 *New Enquiry - Rahul Taxi Services*\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n💬 Message: ${message}`;
+        const waUrl = `https://wa.me/918278840575?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, '_blank');
+        this.innerHTML = `<div class="success-msg"><i class="fa-solid fa-circle-check"></i><h3>Message Sent!</h3><p>We've received your message via WhatsApp and will get back to you soon.</p></div>`;
+      }
+    });
+
+    // =============================================
+    // INTERSECTION OBSERVER — SCROLL REVEAL
+    // =============================================
+    try {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } catch(e) { console.warn('IntersectionObserver not supported', e); }
+
+    // =============================================
+    // COUNTER ANIMATION
+    // =============================================
+    function animateCounter(el) {
+      try {
+        const target = +el.dataset.target;
+        const duration = 1500;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = target.toLocaleString() + '+';
+        }
+        requestAnimationFrame(step);
+      } catch(e) { console.warn('Counter animation error', e); }
+    }
+
+    try {
+      const aboutSection = document.getElementById('about');
+      let countersStarted = false;
+      const counterObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !countersStarted) {
+          countersStarted = true;
+          document.querySelectorAll('.stat-number[data-target]').forEach(animateCounter);
+          counterObserver.unobserve(aboutSection);
+        }
+      }, { threshold: 0.3 });
+      counterObserver.observe(aboutSection);
+    } catch(e) { console.warn('Counter observer error', e); }
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
